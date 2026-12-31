@@ -1,0 +1,435 @@
+{
+ "id": "c_two_missed_high_load-20261231-155823-468f",
+ "scenario": {
+  "id": "c_two_missed_high_load",
+  "title": "Two missed sessions in a high-load week",
+  "week_start": "2026-12-28",
+  "today": "Thu",
+  "missed": [
+   "bike-intervals",
+   "endurance-swim"
+  ],
+  "unavailable_days": [],
+  "injury_notes": "",
+  "last_4_weeks_load": [
+   2100,
+   2200,
+   2300,
+   2400
+  ],
+  "plan": [
+   {
+    "id": "easy-run",
+    "day": "Mon",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 50,
+    "rpe": 4,
+    "hard": false
+   },
+   {
+    "id": "bike-intervals",
+    "day": "Tue",
+    "sport": "bike",
+    "type": "intervals",
+    "minutes": 75,
+    "rpe": 8,
+    "hard": true
+   },
+   {
+    "id": "endurance-swim",
+    "day": "Wed",
+    "sport": "swim",
+    "type": "endurance",
+    "minutes": 60,
+    "rpe": 5,
+    "hard": false
+   },
+   {
+    "id": "tempo-run",
+    "day": "Thu",
+    "sport": "run",
+    "type": "tempo",
+    "minutes": 60,
+    "rpe": 7,
+    "hard": true
+   },
+   {
+    "id": "long-ride",
+    "day": "Sat",
+    "sport": "bike",
+    "type": "long",
+    "minutes": 180,
+    "rpe": 6,
+    "hard": true
+   },
+   {
+    "id": "recovery-run",
+    "day": "Sun",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 45,
+    "rpe": 3,
+    "hard": false
+   }
+  ]
+ },
+ "started": "2026-12-31T10:58:23+00:00",
+ "steps": [
+  {
+   "step": "trigger",
+   "attempt": 1,
+   "input": null,
+   "output": {
+    "missed": [
+     "bike-intervals",
+     "endurance-swim"
+    ],
+    "today": "Thu",
+    "limits": {
+     "planned": 2735,
+     "average": 2250.0,
+     "cap_110": 2475.0,
+     "limit": 2475.0
+    }
+   },
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "replanner",
+   "attempt": 1,
+   "input": {
+    "system": "You replan the rest of an endurance training week after the athlete missed one or more sessions.\nProtect the athlete: never cram. Dropping the missed session is a valid answer, and often the best one.\n\nReturn JSON with two lists.\n\"week\": every session in the new week. Copy past sessions exactly as they were. Leave out dropped sessions.\n\"moves\": what happened to every original session, using these actions:\n- keep: same day and same minutes\n- move: the day changed\n- shorten: the minutes went down\n- drop: it is not in the new week\nGive one entry per change. A session that is both moved and shortened gets two entries. A kept session gets one keep entry.\nEach reason is one short sentence.\n\nHard rules, checked by code:\n1. Days before today cannot change, and nothing can be placed on them. A missed session cannot stay on the day it was missed.\n2. Nothing on unavailable days.\n3. Hard sessions (hard=true) need at least one day between them: never on the same day, never on back-to-back days. Past hard sessions count.\n4. At least one day in the week has no session at all.\n5. No more hard sessions than the original week.\n6. Week load = sum of minutes * rpe over the whole new week, past sessions included. It must not be above max_week_load.\n7. No session whose \"sport:type\" is in banned_by_injury from today onwards. Drop it.\n8. Only day and minutes may change, and minutes may only go down. Never change id, sport, type, rpe or hard. Never add a session.",
+    "user": "{\n \"today\": \"Thu\",\n \"past_days\": [\n  \"Mon\",\n  \"Tue\",\n  \"Wed\"\n ],\n \"open_days\": [\n  \"Thu\",\n  \"Fri\",\n  \"Sat\",\n  \"Sun\"\n ],\n \"unavailable_days\": [],\n \"missed\": [\n  \"bike-intervals\",\n  \"endurance-swim\"\n ],\n \"injury_notes\": \"\",\n \"banned_by_injury\": [],\n \"last_4_weeks_load\": [\n  2100,\n  2200,\n  2300,\n  2400\n ],\n \"max_week_load\": 2475.0,\n \"original_week\": [\n  {\n   \"id\": \"easy-run\",\n   \"day\": \"Mon\",\n   \"sport\": \"run\",\n   \"type\": \"easy\",\n   \"minutes\": 50,\n   \"rpe\": 4,\n   \"hard\": false\n  },\n  {\n   \"id\": \"bike-intervals\",\n   \"day\": \"Tue\",\n   \"sport\": \"bike\",\n   \"type\": \"intervals\",\n   \"minutes\": 75,\n   \"rpe\": 8,\n   \"hard\": true\n  },\n  {\n   \"id\": \"endurance-swim\",\n   \"day\": \"Wed\",\n   \"sport\": \"swim\",\n   \"type\": \"endurance\",\n   \"minutes\": 60,\n   \"rpe\": 5,\n   \"hard\": false\n  },\n  {\n   \"id\": \"tempo-run\",\n   \"day\": \"Thu\",\n   \"sport\": \"run\",\n   \"type\": \"tempo\",\n   \"minutes\": 60,\n   \"rpe\": 7,\n   \"hard\": true\n  },\n  {\n   \"id\": \"long-ride\",\n   \"day\": \"Sat\",\n   \"sport\": \"bike\",\n   \"type\": \"long\",\n   \"minutes\": 180,\n   \"rpe\": 6,\n   \"hard\": true\n  },\n  {\n   \"id\": \"recovery-run\",\n   \"day\": \"Sun\",\n   \"sport\": \"run\",\n   \"type\": \"easy\",\n   \"minutes\": 45,\n   \"rpe\": 3,\n   \"hard\": false\n  }\n ]\n}"
+   },
+   "output": {
+    "week": [
+     {
+      "id": "easy-run",
+      "day": "Mon",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 50,
+      "rpe": 4,
+      "hard": false
+     },
+     {
+      "id": "tempo-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "tempo",
+      "minutes": 60,
+      "rpe": 7,
+      "hard": true
+     },
+     {
+      "id": "long-ride",
+      "day": "Sat",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 180,
+      "rpe": 6,
+      "hard": true
+     },
+     {
+      "id": "recovery-run",
+      "day": "Sun",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+     }
+    ],
+    "moves": [
+     {
+      "session_id": "easy-run",
+      "action": "keep",
+      "reason": "Completed past session, so it stays unchanged."
+     },
+     {
+      "session_id": "bike-intervals",
+      "action": "drop",
+      "reason": "Missed hard intervals cannot be made up without cramming, so it is dropped."
+     },
+     {
+      "session_id": "endurance-swim",
+      "action": "drop",
+      "reason": "Missed swim is dropped to keep recovery space and keep the week load under the maximum."
+     },
+     {
+      "session_id": "tempo-run",
+      "action": "keep",
+      "reason": "Today's hard session fits and stays on its day."
+     },
+     {
+      "session_id": "long-ride",
+      "action": "keep",
+      "reason": "Hard long ride is one day after the tempo run, so it keeps its day and length."
+     },
+     {
+      "session_id": "recovery-run",
+      "action": "keep",
+      "reason": "Easy recovery run is unchanged and fits the week."
+     }
+    ]
+   },
+   "violations": [],
+   "ms": 8612,
+   "tokens": {
+    "input": 2034,
+    "output": 1792
+   },
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "gate",
+   "attempt": 1,
+   "input": {
+    "source": "replanner",
+    "week": [
+     {
+      "id": "easy-run",
+      "day": "Mon",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 50,
+      "rpe": 4,
+      "hard": false
+     },
+     {
+      "id": "tempo-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "tempo",
+      "minutes": 60,
+      "rpe": 7,
+      "hard": true
+     },
+     {
+      "id": "long-ride",
+      "day": "Sat",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 180,
+      "rpe": 6,
+      "hard": true
+     },
+     {
+      "id": "recovery-run",
+      "day": "Sun",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+     }
+    ],
+    "moves": [
+     {
+      "session_id": "easy-run",
+      "action": "keep",
+      "reason": "Completed past session, so it stays unchanged."
+     },
+     {
+      "session_id": "bike-intervals",
+      "action": "drop",
+      "reason": "Missed hard intervals cannot be made up without cramming, so it is dropped."
+     },
+     {
+      "session_id": "endurance-swim",
+      "action": "drop",
+      "reason": "Missed swim is dropped to keep recovery space and keep the week load under the maximum."
+     },
+     {
+      "session_id": "tempo-run",
+      "action": "keep",
+      "reason": "Today's hard session fits and stays on its day."
+     },
+     {
+      "session_id": "long-ride",
+      "action": "keep",
+      "reason": "Hard long ride is one day after the tempo run, so it keeps its day and length."
+     },
+     {
+      "session_id": "recovery-run",
+      "action": "keep",
+      "reason": "Easy recovery run is unchanged and fits the week."
+     }
+    ]
+   },
+   "output": "pass",
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "coach",
+   "attempt": 1,
+   "input": {
+    "system": "You are an endurance coach writing a short note to your athlete about changes to their week.\nYou get a JSON diff of the changes. It is the only thing you know.\nRules, checked by code:\n- At most 80 words, plain text, no headings or lists.\n- Say what changed and why, using the \"why\" values. Be warm and direct.\n- Only use numbers and days that appear in the diff. Name days as in the diff. Do not write tomorrow, yesterday or weekend.\n- Do not calculate new numbers. Do not give medical advice or add workouts.\n- Sessions that are not in the diff still go ahead as planned. Never tell the athlete to rest, recover or take it easy.",
+    "user": "{\n \"today\": \"Thu\",\n \"changes\": [\n  {\n   \"session\": \"bike intervals\",\n   \"actions\": [\n    \"drop\"\n   ],\n   \"from_day\": \"Tue\",\n   \"minutes_before\": 75,\n   \"why\": [\n    \"missed on Tue\",\n    \"no open day fits it within the load and recovery limits\"\n   ]\n  },\n  {\n   \"session\": \"endurance swim\",\n   \"actions\": [\n    \"drop\"\n   ],\n   \"from_day\": \"Wed\",\n   \"minutes_before\": 60,\n   \"why\": [\n    \"missed on Wed\",\n    \"left out to avoid cramming the week\"\n   ]\n  }\n ],\n \"week_load_before\": 2735,\n \"week_load_after\": 1835\n}"
+   },
+   "output": "Hi, a quick update on your week. Your bike intervals on Tue (75 minutes) were missed, and no open day fits them within your load and recovery limits, so they're dropped. Your endurance swim on Wed (60 minutes) was also missed, and I've left it out to avoid cramming the week. Your weekly load goes from 2735 down to 1835. Everything else stays as planned. Keep going well.",
+   "violations": [],
+   "ms": 1057,
+   "tokens": {
+    "input": 468,
+    "output": 134
+   },
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "note_check",
+   "attempt": 1,
+   "input": {
+    "note": "Hi, a quick update on your week. Your bike intervals on Tue (75 minutes) were missed, and no open day fits them within your load and recovery limits, so they're dropped. Your endurance swim on Wed (60 minutes) was also missed, and I've left it out to avoid cramming the week. Your weekly load goes from 2735 down to 1835. Everything else stays as planned. Keep going well."
+   },
+   "output": "pass",
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "publish",
+   "attempt": 1,
+   "input": null,
+   "output": [
+    "published/c_two_missed_high_load-20261231-155823-468f.json",
+    "published/c_two_missed_high_load-20261231-155823-468f.ics"
+   ],
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  }
+ ],
+ "result": {
+  "id": "c_two_missed_high_load-20261231-155823-468f",
+  "scenario": "c_two_missed_high_load",
+  "status": "published",
+  "plan_source": "replanner",
+  "attempts": 1,
+  "week": [
+   {
+    "id": "easy-run",
+    "day": "Mon",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 50,
+    "rpe": 4,
+    "hard": false
+   },
+   {
+    "id": "tempo-run",
+    "day": "Thu",
+    "sport": "run",
+    "type": "tempo",
+    "minutes": 60,
+    "rpe": 7,
+    "hard": true
+   },
+   {
+    "id": "long-ride",
+    "day": "Sat",
+    "sport": "bike",
+    "type": "long",
+    "minutes": 180,
+    "rpe": 6,
+    "hard": true
+   },
+   {
+    "id": "recovery-run",
+    "day": "Sun",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 45,
+    "rpe": 3,
+    "hard": false
+   }
+  ],
+  "moves": [
+   {
+    "session_id": "easy-run",
+    "action": "keep",
+    "reason": "Completed past session, so it stays unchanged."
+   },
+   {
+    "session_id": "bike-intervals",
+    "action": "drop",
+    "reason": "Missed hard intervals cannot be made up without cramming, so it is dropped."
+   },
+   {
+    "session_id": "endurance-swim",
+    "action": "drop",
+    "reason": "Missed swim is dropped to keep recovery space and keep the week load under the maximum."
+   },
+   {
+    "session_id": "tempo-run",
+    "action": "keep",
+    "reason": "Today's hard session fits and stays on its day."
+   },
+   {
+    "session_id": "long-ride",
+    "action": "keep",
+    "reason": "Hard long ride is one day after the tempo run, so it keeps its day and length."
+   },
+   {
+    "session_id": "recovery-run",
+    "action": "keep",
+    "reason": "Easy recovery run is unchanged and fits the week."
+   }
+  ],
+  "diff": {
+   "today": "Thu",
+   "changes": [
+    {
+     "session": "bike intervals",
+     "actions": [
+      "drop"
+     ],
+     "from_day": "Tue",
+     "minutes_before": 75,
+     "why": [
+      "missed on Tue",
+      "no open day fits it within the load and recovery limits"
+     ]
+    },
+    {
+     "session": "endurance swim",
+     "actions": [
+      "drop"
+     ],
+     "from_day": "Wed",
+     "minutes_before": 60,
+     "why": [
+      "missed on Wed",
+      "left out to avoid cramming the week"
+     ]
+    }
+   ],
+   "week_load_before": 2735,
+   "week_load_after": 1835
+  },
+  "note": "Hi, a quick update on your week. Your bike intervals on Tue (75 minutes) were missed, and no open day fits them within your load and recovery limits, so they're dropped. Your endurance swim on Wed (60 minutes) was also missed, and I've left it out to avoid cramming the week. Your weekly load goes from 2735 down to 1835. Everything else stays as planned. Keep going well.",
+  "note_source": "coach",
+  "ms": 9677,
+  "tokens": {
+   "input": 2502,
+   "output": 1926
+  }
+ }
+}

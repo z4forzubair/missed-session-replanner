@@ -1,0 +1,109 @@
+{
+ "id": "b_sore_achilles-20261231-155855-fa8d",
+ "scenario": "b_sore_achilles",
+ "status": "published",
+ "plan_source": "replanner",
+ "attempts": 1,
+ "week": [
+  {
+   "id": "easy-swim",
+   "day": "Mon",
+   "sport": "swim",
+   "type": "easy",
+   "minutes": 45,
+   "rpe": 3,
+   "hard": false
+  },
+  {
+   "id": "endurance-ride",
+   "day": "Wed",
+   "sport": "bike",
+   "type": "endurance",
+   "minutes": 75,
+   "rpe": 4,
+   "hard": false
+  },
+  {
+   "id": "easy-run",
+   "day": "Thu",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 40,
+   "rpe": 3,
+   "hard": false
+  },
+  {
+   "id": "long-ride",
+   "day": "Sun",
+   "sport": "bike",
+   "type": "long",
+   "minutes": 120,
+   "rpe": 5,
+   "hard": false
+  }
+ ],
+ "moves": [
+  {
+   "session_id": "easy-swim",
+   "action": "keep",
+   "reason": "Past session on Monday, already completed and cannot change."
+  },
+  {
+   "session_id": "track-intervals",
+   "action": "drop",
+   "reason": "Missed on Tuesday, cannot be rescheduled, and run intervals are banned by the Achilles injury."
+  },
+  {
+   "session_id": "endurance-ride",
+   "action": "keep",
+   "reason": "Low-impact bike session that fits the load limit and avoids running stress."
+  },
+  {
+   "session_id": "easy-run",
+   "action": "keep",
+   "reason": "Easy effort on Thursday, kept as planned with no hard sessions nearby."
+  },
+  {
+   "session_id": "tempo-run",
+   "action": "drop",
+   "reason": "Tempo runs are banned by the Achilles injury, so it is removed."
+  },
+  {
+   "session_id": "long-ride",
+   "action": "keep",
+   "reason": "Low-impact long ride on Sunday keeps the week load under the limit."
+  }
+ ],
+ "diff": {
+  "today": "Wed",
+  "changes": [
+   {
+    "session": "track intervals",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Tue",
+    "minutes_before": 60,
+    "why": [
+     "missed on Tue",
+     "not suitable with the current injury"
+    ]
+   },
+   {
+    "session": "tempo run",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Sat",
+    "minutes_before": 50,
+    "why": [
+     "not suitable with the current injury"
+    ]
+   }
+  ],
+  "week_load_before": 1985,
+  "week_load_after": 1155
+ },
+ "note": "Hi, a quick update on your week. Your Tue track intervals (60 minutes) are off the plan, because you missed that session and it isn't suitable with your current injury. Your Sat tempo run (50 minutes) is also dropped, since it isn't suitable with the injury either. Everything else stays as planned. Your weekly load drops from 1985 to 1155 to protect your injury. Focus on the sessions that remain, and let me know how the injury feels.",
+ "note_source": "coach"
+}

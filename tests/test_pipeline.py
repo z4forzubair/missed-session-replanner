@@ -81,7 +81,7 @@ DIFF = p.compute_diff(A, answer(A, ["long-run"])["week"])
 
 @pytest.mark.parametrize("note,rule", [("Long run from Thursday is dropped, 120 minutes less.", None), ("See you on Saturday.", "note_day"),
                                        ("Run 95 minutes.", "note_number"), ("Run ninety minutes.", "note_number"),
-                                       ("Rest tomorrow.", "note_day"), ("word " * 81, "note_too_long")])
+                                       ("Rest tomorrow.", "note_day"), ("It is back in next week's plan.", "note_day"), ("word " * 81, "note_too_long")])
 def test_note_check(note, rule):
     assert [v["rule"] for v in p.check_note(note, DIFF)] == ([rule] if rule else [])
 
@@ -101,3 +101,10 @@ def test_template_is_valid_when_everything_changes():
 def test_ics_has_only_upcoming_sessions_on_the_right_dates():
     ics = p.build_ics(A, answer(A, ["long-run"])["week"], "x")
     assert ics.count("BEGIN:VEVENT") == 2 and "DTSTART;VALUE=DATE:20270102" in ics and "\r\n" in ics
+
+
+def test_drop_reason_is_true_not_assumed():
+    """C: the swim still fits on Fri, the bike intervals fit nowhere. The reasons must say so."""
+    why = {c["session"]: c["why"][-1] for c in p.compute_diff(C, answer(C, C["missed"])["week"])["changes"]}
+    assert why == {"endurance swim": "left out to avoid cramming the week",
+                   "bike intervals": "no open day fits it within the load and recovery limits"}

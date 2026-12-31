@@ -1,0 +1,110 @@
+{
+ "id": "c_two_missed_high_load-20261231-155715-3549",
+ "scenario": "c_two_missed_high_load",
+ "status": "published",
+ "plan_source": "replanner",
+ "attempts": 1,
+ "week": [
+  {
+   "id": "easy-run",
+   "day": "Mon",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 50,
+   "rpe": 4,
+   "hard": false
+  },
+  {
+   "id": "tempo-run",
+   "day": "Thu",
+   "sport": "run",
+   "type": "tempo",
+   "minutes": 60,
+   "rpe": 7,
+   "hard": true
+  },
+  {
+   "id": "long-ride",
+   "day": "Sat",
+   "sport": "bike",
+   "type": "long",
+   "minutes": 180,
+   "rpe": 6,
+   "hard": true
+  },
+  {
+   "id": "recovery-run",
+   "day": "Sun",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 45,
+   "rpe": 3,
+   "hard": false
+  }
+ ],
+ "moves": [
+  {
+   "session_id": "easy-run",
+   "action": "keep",
+   "reason": "Completed past session stays on its original day unchanged."
+  },
+  {
+   "session_id": "bike-intervals",
+   "action": "drop",
+   "reason": "Missed hard session cannot be made up without cramming, so it is dropped."
+  },
+  {
+   "session_id": "endurance-swim",
+   "action": "drop",
+   "reason": "Missed session is dropped to avoid cramming the rest of the week."
+  },
+  {
+   "session_id": "tempo-run",
+   "action": "keep",
+   "reason": "Hard session stays on Thursday, with a rest day before the long ride."
+  },
+  {
+   "session_id": "long-ride",
+   "action": "keep",
+   "reason": "Hard long ride stays on Saturday, separated from the tempo run by a day."
+  },
+  {
+   "session_id": "recovery-run",
+   "action": "keep",
+   "reason": "Easy recovery run stays on Sunday as planned."
+  }
+ ],
+ "diff": {
+  "today": "Thu",
+  "changes": [
+   {
+    "session": "bike intervals",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Tue",
+    "minutes_before": 75,
+    "why": [
+     "missed on Tue",
+     "keeps the week inside its load and recovery limits"
+    ]
+   },
+   {
+    "session": "endurance swim",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Wed",
+    "minutes_before": 60,
+    "why": [
+     "missed on Wed",
+     "keeps the week inside its load and recovery limits"
+    ]
+   }
+  ],
+  "week_load_before": 2735,
+  "week_load_after": 1835
+ },
+ "note": "Hi, a quick update on your week. Your bike intervals on Tue (75 minutes) and your endurance swim on Wed (60 minutes) were missed, so I've dropped both. This keeps your week inside its load and recovery limits, so you can pick up the training with fresh legs. Don't try to make up the missed sessions. Enjoy your Thu, and let me know how you're feeling.",
+ "note_source": "coach"
+}

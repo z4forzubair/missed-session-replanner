@@ -1,0 +1,120 @@
+{
+ "id": "c_two_missed_high_load-20261231-155823-e458",
+ "scenario": "c_two_missed_high_load",
+ "status": "published",
+ "plan_source": "replanner",
+ "attempts": 1,
+ "week": [
+  {
+   "id": "easy-run",
+   "day": "Mon",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 50,
+   "rpe": 4,
+   "hard": false
+  },
+  {
+   "id": "tempo-run",
+   "day": "Thu",
+   "sport": "run",
+   "type": "tempo",
+   "minutes": 60,
+   "rpe": 7,
+   "hard": true
+  },
+  {
+   "id": "endurance-swim",
+   "day": "Fri",
+   "sport": "swim",
+   "type": "endurance",
+   "minutes": 60,
+   "rpe": 5,
+   "hard": false
+  },
+  {
+   "id": "long-ride",
+   "day": "Sat",
+   "sport": "bike",
+   "type": "long",
+   "minutes": 180,
+   "rpe": 6,
+   "hard": true
+  },
+  {
+   "id": "recovery-run",
+   "day": "Sun",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 45,
+   "rpe": 3,
+   "hard": false
+  }
+ ],
+ "moves": [
+  {
+   "session_id": "easy-run",
+   "action": "keep",
+   "reason": "Past session on a past day, unchanged."
+  },
+  {
+   "session_id": "bike-intervals",
+   "action": "drop",
+   "reason": "Missed hard session has no valid hard slot left without back-to-back or same-day hard sessions."
+  },
+  {
+   "session_id": "endurance-swim",
+   "action": "move",
+   "reason": "Missed on Wednesday, so it moves to Friday, an open non-hard day with a rest day before the long ride."
+  },
+  {
+   "session_id": "tempo-run",
+   "action": "keep",
+   "reason": "Stays on Thursday, today's hard session."
+  },
+  {
+   "session_id": "long-ride",
+   "action": "keep",
+   "reason": "Hard session stays on Saturday with a day between it and the tempo run."
+  },
+  {
+   "session_id": "recovery-run",
+   "action": "keep",
+   "reason": "Easy recovery run stays on Sunday."
+  }
+ ],
+ "diff": {
+  "today": "Thu",
+  "changes": [
+   {
+    "session": "bike intervals",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Tue",
+    "minutes_before": 75,
+    "why": [
+     "missed on Tue",
+     "no open day fits it within the load and recovery limits"
+    ]
+   },
+   {
+    "session": "endurance swim",
+    "actions": [
+     "move"
+    ],
+    "from_day": "Wed",
+    "minutes_before": 60,
+    "why": [
+     "missed on Wed"
+    ],
+    "to_day": "Fri",
+    "minutes_after": 60
+   }
+  ],
+  "week_load_before": 2735,
+  "week_load_after": 2135
+ },
+ "note": "Hi, a quick update on your week. Your bike intervals from Tue were missed, and no open day fits them within your load and recovery limits, so that session has been dropped. Your endurance swim from Wed was also missed, so I've moved it to Fri at the same 60 minutes. All other sessions go ahead as planned. Your week load drops from 2735 to 2135 as a result. Keep your effort steady and enjoy the swim on Fri.",
+ "note_source": "coach"
+}

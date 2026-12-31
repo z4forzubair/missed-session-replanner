@@ -1,0 +1,434 @@
+{
+ "id": "b_sore_achilles-20261231-155855-b162",
+ "scenario": {
+  "id": "b_sore_achilles",
+  "title": "Missed intervals with a sore Achilles",
+  "week_start": "2026-12-28",
+  "today": "Wed",
+  "missed": [
+   "track-intervals"
+  ],
+  "unavailable_days": [
+   "Fri"
+  ],
+  "injury_notes": "Sore left Achilles since Monday, stiff in the morning, worse when running fast.",
+  "last_4_weeks_load": [
+   2000,
+   2100,
+   2050,
+   2150
+  ],
+  "plan": [
+   {
+    "id": "easy-swim",
+    "day": "Mon",
+    "sport": "swim",
+    "type": "easy",
+    "minutes": 45,
+    "rpe": 3,
+    "hard": false
+   },
+   {
+    "id": "track-intervals",
+    "day": "Tue",
+    "sport": "run",
+    "type": "intervals",
+    "minutes": 60,
+    "rpe": 8,
+    "hard": true
+   },
+   {
+    "id": "endurance-ride",
+    "day": "Wed",
+    "sport": "bike",
+    "type": "endurance",
+    "minutes": 75,
+    "rpe": 4,
+    "hard": false
+   },
+   {
+    "id": "easy-run",
+    "day": "Thu",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 40,
+    "rpe": 3,
+    "hard": false
+   },
+   {
+    "id": "tempo-run",
+    "day": "Sat",
+    "sport": "run",
+    "type": "tempo",
+    "minutes": 50,
+    "rpe": 7,
+    "hard": true
+   },
+   {
+    "id": "long-ride",
+    "day": "Sun",
+    "sport": "bike",
+    "type": "long",
+    "minutes": 120,
+    "rpe": 5,
+    "hard": false
+   }
+  ]
+ },
+ "started": "2026-12-31T10:58:55+00:00",
+ "steps": [
+  {
+   "step": "trigger",
+   "attempt": 1,
+   "input": null,
+   "output": {
+    "missed": [
+     "track-intervals"
+    ],
+    "today": "Wed",
+    "limits": {
+     "planned": 1985,
+     "average": 2075.0,
+     "cap_110": 2282.5,
+     "limit": 1985
+    }
+   },
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "replanner",
+   "attempt": 1,
+   "input": {
+    "system": "You replan the rest of an endurance training week after the athlete missed one or more sessions.\nProtect the athlete: never cram. Dropping the missed session is a valid answer, and often the best one.\n\nReturn JSON with two lists.\n\"week\": every session in the new week. Copy past sessions exactly as they were. Leave out dropped sessions.\n\"moves\": what happened to every original session, using these actions:\n- keep: same day and same minutes\n- move: the day changed\n- shorten: the minutes went down\n- drop: it is not in the new week\nGive one entry per change. A session that is both moved and shortened gets two entries. A kept session gets one keep entry.\nEach reason is one short sentence.\n\nHard rules, checked by code:\n1. Days before today cannot change, and nothing can be placed on them. A missed session cannot stay on the day it was missed.\n2. Nothing on unavailable days.\n3. Hard sessions (hard=true) need at least one day between them: never on the same day, never on back-to-back days. Past hard sessions count.\n4. At least one day in the week has no session at all.\n5. No more hard sessions than the original week.\n6. Week load = sum of minutes * rpe over the whole new week, past sessions included. It must not be above max_week_load.\n7. No session whose \"sport:type\" is in banned_by_injury from today onwards. Drop it.\n8. Only day and minutes may change, and minutes may only go down. Never change id, sport, type, rpe or hard. Never add a session.",
+    "user": "{\n \"today\": \"Wed\",\n \"past_days\": [\n  \"Mon\",\n  \"Tue\"\n ],\n \"open_days\": [\n  \"Wed\",\n  \"Thu\",\n  \"Sat\",\n  \"Sun\"\n ],\n \"unavailable_days\": [\n  \"Fri\"\n ],\n \"missed\": [\n  \"track-intervals\"\n ],\n \"injury_notes\": \"Sore left Achilles since Monday, stiff in the morning, worse when running fast.\",\n \"banned_by_injury\": [\n  \"run:hills\",\n  \"run:intervals\",\n  \"run:long\",\n  \"run:tempo\"\n ],\n \"last_4_weeks_load\": [\n  2000,\n  2100,\n  2050,\n  2150\n ],\n \"max_week_load\": 1985,\n \"original_week\": [\n  {\n   \"id\": \"easy-swim\",\n   \"day\": \"Mon\",\n   \"sport\": \"swim\",\n   \"type\": \"easy\",\n   \"minutes\": 45,\n   \"rpe\": 3,\n   \"hard\": false\n  },\n  {\n   \"id\": \"track-intervals\",\n   \"day\": \"Tue\",\n   \"sport\": \"run\",\n   \"type\": \"intervals\",\n   \"minutes\": 60,\n   \"rpe\": 8,\n   \"hard\": true\n  },\n  {\n   \"id\": \"endurance-ride\",\n   \"day\": \"Wed\",\n   \"sport\": \"bike\",\n   \"type\": \"endurance\",\n   \"minutes\": 75,\n   \"rpe\": 4,\n   \"hard\": false\n  },\n  {\n   \"id\": \"easy-run\",\n   \"day\": \"Thu\",\n   \"sport\": \"run\",\n   \"type\": \"easy\",\n   \"minutes\": 40,\n   \"rpe\": 3,\n   \"hard\": false\n  },\n  {\n   \"id\": \"tempo-run\",\n   \"day\": \"Sat\",\n   \"sport\": \"run\",\n   \"type\": \"tempo\",\n   \"minutes\": 50,\n   \"rpe\": 7,\n   \"hard\": true\n  },\n  {\n   \"id\": \"long-ride\",\n   \"day\": \"Sun\",\n   \"sport\": \"bike\",\n   \"type\": \"long\",\n   \"minutes\": 120,\n   \"rpe\": 5,\n   \"hard\": false\n  }\n ]\n}"
+   },
+   "output": {
+    "week": [
+     {
+      "id": "easy-swim",
+      "day": "Mon",
+      "sport": "swim",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+     },
+     {
+      "id": "endurance-ride",
+      "day": "Wed",
+      "sport": "bike",
+      "type": "endurance",
+      "minutes": 75,
+      "rpe": 4,
+      "hard": false
+     },
+     {
+      "id": "easy-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 40,
+      "rpe": 3,
+      "hard": false
+     },
+     {
+      "id": "long-ride",
+      "day": "Sun",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 120,
+      "rpe": 5,
+      "hard": false
+     }
+    ],
+    "moves": [
+     {
+      "session_id": "easy-swim",
+      "action": "keep",
+      "reason": "Past session on a past day, so it stays as it was."
+     },
+     {
+      "session_id": "track-intervals",
+      "action": "drop",
+      "reason": "Missed, it was on a past day, and run intervals are banned by the Achilles injury."
+     },
+     {
+      "session_id": "endurance-ride",
+      "action": "keep",
+      "reason": "Low-impact bike session that fits Wednesday and suits the injury."
+     },
+     {
+      "session_id": "easy-run",
+      "action": "keep",
+      "reason": "Easy running is not banned and stays on Thursday at low intensity."
+     },
+     {
+      "session_id": "tempo-run",
+      "action": "drop",
+      "reason": "Tempo runs are banned by the Achilles injury, and the hard session would be unsafe to run."
+     },
+     {
+      "session_id": "long-ride",
+      "action": "keep",
+      "reason": "Long low-impact ride stays on Sunday, keeping the week load under the maximum."
+     }
+    ]
+   },
+   "violations": [],
+   "ms": 5339,
+   "tokens": {
+    "input": 2087,
+    "output": 1213
+   },
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "gate",
+   "attempt": 1,
+   "input": {
+    "source": "replanner",
+    "week": [
+     {
+      "id": "easy-swim",
+      "day": "Mon",
+      "sport": "swim",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+     },
+     {
+      "id": "endurance-ride",
+      "day": "Wed",
+      "sport": "bike",
+      "type": "endurance",
+      "minutes": 75,
+      "rpe": 4,
+      "hard": false
+     },
+     {
+      "id": "easy-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 40,
+      "rpe": 3,
+      "hard": false
+     },
+     {
+      "id": "long-ride",
+      "day": "Sun",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 120,
+      "rpe": 5,
+      "hard": false
+     }
+    ],
+    "moves": [
+     {
+      "session_id": "easy-swim",
+      "action": "keep",
+      "reason": "Past session on a past day, so it stays as it was."
+     },
+     {
+      "session_id": "track-intervals",
+      "action": "drop",
+      "reason": "Missed, it was on a past day, and run intervals are banned by the Achilles injury."
+     },
+     {
+      "session_id": "endurance-ride",
+      "action": "keep",
+      "reason": "Low-impact bike session that fits Wednesday and suits the injury."
+     },
+     {
+      "session_id": "easy-run",
+      "action": "keep",
+      "reason": "Easy running is not banned and stays on Thursday at low intensity."
+     },
+     {
+      "session_id": "tempo-run",
+      "action": "drop",
+      "reason": "Tempo runs are banned by the Achilles injury, and the hard session would be unsafe to run."
+     },
+     {
+      "session_id": "long-ride",
+      "action": "keep",
+      "reason": "Long low-impact ride stays on Sunday, keeping the week load under the maximum."
+     }
+    ]
+   },
+   "output": "pass",
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "coach",
+   "attempt": 1,
+   "input": {
+    "system": "You are an endurance coach writing a short note to your athlete about changes to their week.\nYou get a JSON diff of the changes. It is the only thing you know.\nRules, checked by code:\n- At most 80 words, plain text, no headings or lists.\n- Say what changed and why, using the \"why\" values. Be warm and direct.\n- Only use numbers and days that appear in the diff. Name days as in the diff. Do not write tomorrow, yesterday or weekend.\n- Do not calculate new numbers. Do not give medical advice or add workouts.\n- Sessions that are not in the diff still go ahead as planned. Never tell the athlete to rest, recover or take it easy.\n- Only talk about this week. Never promise that a dropped session comes back later.",
+    "user": "{\n \"today\": \"Wed\",\n \"changes\": [\n  {\n   \"session\": \"track intervals\",\n   \"actions\": [\n    \"drop\"\n   ],\n   \"from_day\": \"Tue\",\n   \"minutes_before\": 60,\n   \"why\": [\n    \"missed on Tue\",\n    \"not suitable with the current injury\"\n   ]\n  },\n  {\n   \"session\": \"tempo run\",\n   \"actions\": [\n    \"drop\"\n   ],\n   \"from_day\": \"Sat\",\n   \"minutes_before\": 50,\n   \"why\": [\n    \"not suitable with the current injury\"\n   ]\n  }\n ],\n \"week_load_before\": 1985,\n \"week_load_after\": 1155\n}"
+   },
+   "output": "Hi, a quick update on your week. Your track intervals on Tuesday are dropped, since you missed that session and it isn't suitable with your current injury. Your tempo run on Saturday is also dropped for the same injury reason. Everything else on the plan still goes ahead as scheduled. Your week's load drops from 1985 to 1155 because of these changes. Keep listening to your body and let me know how the injury feels as the week goes on.",
+   "violations": [],
+   "ms": 1724,
+   "tokens": {
+    "input": 473,
+    "output": 143
+   },
+   "model": "claude-haiku-5-5"
+  },
+  {
+   "step": "note_check",
+   "attempt": 1,
+   "input": {
+    "note": "Hi, a quick update on your week. Your track intervals on Tuesday are dropped, since you missed that session and it isn't suitable with your current injury. Your tempo run on Saturday is also dropped for the same injury reason. Everything else on the plan still goes ahead as scheduled. Your week's load drops from 1985 to 1155 because of these changes. Keep listening to your body and let me know how the injury feels as the week goes on."
+   },
+   "output": "pass",
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  {
+   "step": "publish",
+   "attempt": 1,
+   "input": null,
+   "output": [
+    "published/b_sore_achilles-20261231-155855-b162.json",
+    "published/b_sore_achilles-20261231-155855-b162.ics"
+   ],
+   "violations": [],
+   "ms": 0,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  }
+ ],
+ "result": {
+  "id": "b_sore_achilles-20261231-155855-b162",
+  "scenario": "b_sore_achilles",
+  "status": "published",
+  "plan_source": "replanner",
+  "attempts": 1,
+  "week": [
+   {
+    "id": "easy-swim",
+    "day": "Mon",
+    "sport": "swim",
+    "type": "easy",
+    "minutes": 45,
+    "rpe": 3,
+    "hard": false
+   },
+   {
+    "id": "endurance-ride",
+    "day": "Wed",
+    "sport": "bike",
+    "type": "endurance",
+    "minutes": 75,
+    "rpe": 4,
+    "hard": false
+   },
+   {
+    "id": "easy-run",
+    "day": "Thu",
+    "sport": "run",
+    "type": "easy",
+    "minutes": 40,
+    "rpe": 3,
+    "hard": false
+   },
+   {
+    "id": "long-ride",
+    "day": "Sun",
+    "sport": "bike",
+    "type": "long",
+    "minutes": 120,
+    "rpe": 5,
+    "hard": false
+   }
+  ],
+  "moves": [
+   {
+    "session_id": "easy-swim",
+    "action": "keep",
+    "reason": "Past session on a past day, so it stays as it was."
+   },
+   {
+    "session_id": "track-intervals",
+    "action": "drop",
+    "reason": "Missed, it was on a past day, and run intervals are banned by the Achilles injury."
+   },
+   {
+    "session_id": "endurance-ride",
+    "action": "keep",
+    "reason": "Low-impact bike session that fits Wednesday and suits the injury."
+   },
+   {
+    "session_id": "easy-run",
+    "action": "keep",
+    "reason": "Easy running is not banned and stays on Thursday at low intensity."
+   },
+   {
+    "session_id": "tempo-run",
+    "action": "drop",
+    "reason": "Tempo runs are banned by the Achilles injury, and the hard session would be unsafe to run."
+   },
+   {
+    "session_id": "long-ride",
+    "action": "keep",
+    "reason": "Long low-impact ride stays on Sunday, keeping the week load under the maximum."
+   }
+  ],
+  "diff": {
+   "today": "Wed",
+   "changes": [
+    {
+     "session": "track intervals",
+     "actions": [
+      "drop"
+     ],
+     "from_day": "Tue",
+     "minutes_before": 60,
+     "why": [
+      "missed on Tue",
+      "not suitable with the current injury"
+     ]
+    },
+    {
+     "session": "tempo run",
+     "actions": [
+      "drop"
+     ],
+     "from_day": "Sat",
+     "minutes_before": 50,
+     "why": [
+      "not suitable with the current injury"
+     ]
+    }
+   ],
+   "week_load_before": 1985,
+   "week_load_after": 1155
+  },
+  "note": "Hi, a quick update on your week. Your track intervals on Tuesday are dropped, since you missed that session and it isn't suitable with your current injury. Your tempo run on Saturday is also dropped for the same injury reason. Everything else on the plan still goes ahead as scheduled. Your week's load drops from 1985 to 1155 because of these changes. Keep listening to your body and let me know how the injury feels as the week goes on.",
+  "note_source": "coach",
+  "ms": 7074,
+  "tokens": {
+   "input": 2560,
+   "output": 1356
+  }
+ }
+}

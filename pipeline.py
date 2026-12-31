@@ -44,10 +44,12 @@ Rules, checked by code:
 - At most {MAX_WORDS} words, plain text, no headings or lists.
 - Say what changed and why, using the "why" values. Be warm and direct.
 - Only use numbers and days that appear in the diff. Name days as in the diff. Do not write tomorrow, yesterday or weekend.
-- Do not calculate new numbers. Do not give medical advice or add workouts."""
+- Do not calculate new numbers. Do not give medical advice or add workouts.
+- Sessions that are not in the diff still go ahead as planned. Never tell the athlete to rest, recover or take it easy.
+- Only talk about this week. Never promise that a dropped session comes back later."""
 
 DAY_RE = re.compile(r"\b(?i:(mon|tues|wednes|thurs|fri|satur|sun)days?)\b|\b(Mon|Tues?|Wed|Thu(?:rs?)?|Fri|Sat|Sun)\b")
-RELATIVE_RE = re.compile(r"\b(tomorrow|yesterday|tonight|weekend|midweek)\b", re.I)
+RELATIVE_RE = re.compile(r"\b(tomorrow|yesterday|tonight|weekend|midweek|(?:next|following|coming) (?:week|month|block|training block))\b", re.I)
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 WORD_NUMS = {w: str(n) for n, w in enumerate("two three four five six seven eight nine ten eleven twelve".split(), 2)}
 WORD_NUMS |= {w: str(n) for n, w in zip(range(20, 100, 10), "twenty thirty forty fifty sixty seventy eighty ninety".split())} | {"fifteen": "15"}
@@ -73,6 +75,13 @@ def build_prompt(sc, previous=None, violations=None):
     return text
 
 
+def fits_somewhere(sc, week, session):
+    """Could this dropped session go back in at full length on any open day? Keeps the stated reason true."""
+    rules = (gate.check_unavailable, gate.check_back_to_back, gate.check_rest_day, gate.check_hard_count, gate.check_load, gate.check_injury)
+    trials = [week + [{**session, "day": d}] for d in gate.DAYS[gate.idx(sc["today"]):]]
+    return any(not any(rule(sc, t, []) for rule in rules) for t in trials)
+
+
 def compute_diff(sc, week):
     """The only thing the coach sees. Built from the two weeks, never from the replanner's words."""
     new, banned, changes = {s["id"]: s for s in week}, gate.injury_bans(sc)[0], []
@@ -88,8 +97,11 @@ def compute_diff(sc, week):
             why.append(f"not available on {old['day']}")
         if f"{old['sport']}:{old['type']}" in banned:
             why.append("not suitable with the current injury")
-        if not why or (s is None and why == [f"missed on {old['day']}"]):
-            why.append("keeps the week inside its load and recovery limits")
+        if s is None and why == [f"missed on {old['day']}"]:
+            why.append("left out to avoid cramming the week" if fits_somewhere(sc, week, old)
+                       else "no open day fits it within the load and recovery limits")
+        if not why:
+            why.append("makes room for the other changes")
         c = {"session": label(old), "actions": acts, "from_day": old["day"], "minutes_before": old["minutes"], "why": why}
         if s:
             c |= {"to_day": s["day"], "minutes_after": s["minutes"]}

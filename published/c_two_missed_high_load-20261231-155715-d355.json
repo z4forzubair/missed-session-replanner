@@ -1,0 +1,120 @@
+{
+ "id": "c_two_missed_high_load-20261231-155715-d355",
+ "scenario": "c_two_missed_high_load",
+ "status": "published",
+ "plan_source": "replanner",
+ "attempts": 1,
+ "week": [
+  {
+   "id": "easy-run",
+   "day": "Mon",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 50,
+   "rpe": 4,
+   "hard": false
+  },
+  {
+   "id": "tempo-run",
+   "day": "Thu",
+   "sport": "run",
+   "type": "tempo",
+   "minutes": 60,
+   "rpe": 7,
+   "hard": true
+  },
+  {
+   "id": "endurance-swim",
+   "day": "Fri",
+   "sport": "swim",
+   "type": "endurance",
+   "minutes": 60,
+   "rpe": 5,
+   "hard": false
+  },
+  {
+   "id": "long-ride",
+   "day": "Sat",
+   "sport": "bike",
+   "type": "long",
+   "minutes": 180,
+   "rpe": 6,
+   "hard": true
+  },
+  {
+   "id": "recovery-run",
+   "day": "Sun",
+   "sport": "run",
+   "type": "easy",
+   "minutes": 45,
+   "rpe": 3,
+   "hard": false
+  }
+ ],
+ "moves": [
+  {
+   "session_id": "easy-run",
+   "action": "keep",
+   "reason": "Completed past session stays on its original day and minutes."
+  },
+  {
+   "session_id": "bike-intervals",
+   "action": "drop",
+   "reason": "Missed hard intervals cannot be fitted without a third hard session or cramming, so it is dropped."
+  },
+  {
+   "session_id": "endurance-swim",
+   "action": "move",
+   "reason": "Missed Wednesday swim moves to Friday, a non-hard day that keeps the hard sessions separated."
+  },
+  {
+   "session_id": "tempo-run",
+   "action": "keep",
+   "reason": "Today's hard tempo run stays as scheduled."
+  },
+  {
+   "session_id": "long-ride",
+   "action": "keep",
+   "reason": "Saturday long ride stays as scheduled and keeps a day between hard sessions."
+  },
+  {
+   "session_id": "recovery-run",
+   "action": "keep",
+   "reason": "Easy Sunday recovery run stays as scheduled."
+  }
+ ],
+ "diff": {
+  "today": "Thu",
+  "changes": [
+   {
+    "session": "bike intervals",
+    "actions": [
+     "drop"
+    ],
+    "from_day": "Tue",
+    "minutes_before": 75,
+    "why": [
+     "missed on Tue",
+     "keeps the week inside its load and recovery limits"
+    ]
+   },
+   {
+    "session": "endurance swim",
+    "actions": [
+     "move"
+    ],
+    "from_day": "Wed",
+    "minutes_before": 60,
+    "why": [
+     "missed on Wed"
+    ],
+    "to_day": "Fri",
+    "minutes_after": 60
+   }
+  ],
+  "week_load_before": 2735,
+  "week_load_after": 2135
+ },
+ "note": "Hi, quick update on your week. Your Tuesday bike intervals (75 minutes) are dropped. You missed that session, and dropping it keeps the week inside its load and recovery limits. Your Wednesday endurance swim has moved to Friday, same 60 minutes, since you missed it on Wednesday. Today is Thursday, so nothing changes for today. Keep the rest of the plan as written.",
+ "note_source": "coach"
+}
