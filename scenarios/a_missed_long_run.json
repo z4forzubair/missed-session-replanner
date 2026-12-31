@@ -1,0 +1,75 @@
+{
+  "id": "a_missed_long_run",
+  "title": "Missed long run, only 2 free days left",
+  "week_start": "2026-12-28",
+  "today": "Fri",
+  "missed": [
+    "long-run"
+  ],
+  "unavailable_days": [
+    "Fri"
+  ],
+  "injury_notes": "",
+  "last_4_weeks_load": [
+    1900,
+    2000,
+    2050,
+    1950
+  ],
+  "plan": [
+    {
+      "id": "easy-run",
+      "day": "Mon",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+    },
+    {
+      "id": "track-intervals",
+      "day": "Tue",
+      "sport": "run",
+      "type": "intervals",
+      "minutes": 60,
+      "rpe": 8,
+      "hard": true
+    },
+    {
+      "id": "easy-swim",
+      "day": "Wed",
+      "sport": "swim",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+    },
+    {
+      "id": "long-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "long",
+      "minutes": 120,
+      "rpe": 6,
+      "hard": true
+    },
+    {
+      "id": "tempo-ride",
+      "day": "Sat",
+      "sport": "bike",
+      "type": "tempo",
+      "minutes": 75,
+      "rpe": 7,
+      "hard": true
+    },
+    {
+      "id": "easy-ride",
+      "day": "Sun",
+      "sport": "bike",
+      "type": "easy",
+      "minutes": 60,
+      "rpe": 3,
+      "hard": false
+    }
+  ]
+}

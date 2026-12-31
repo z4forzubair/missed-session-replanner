@@ -1,0 +1,74 @@
+{
+  "id": "c_two_missed_high_load",
+  "title": "Two missed sessions in a high-load week",
+  "week_start": "2026-12-28",
+  "today": "Thu",
+  "missed": [
+    "bike-intervals",
+    "endurance-swim"
+  ],
+  "unavailable_days": [],
+  "injury_notes": "",
+  "last_4_weeks_load": [
+    2100,
+    2200,
+    2300,
+    2400
+  ],
+  "plan": [
+    {
+      "id": "easy-run",
+      "day": "Mon",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 50,
+      "rpe": 4,
+      "hard": false
+    },
+    {
+      "id": "bike-intervals",
+      "day": "Tue",
+      "sport": "bike",
+      "type": "intervals",
+      "minutes": 75,
+      "rpe": 8,
+      "hard": true
+    },
+    {
+      "id": "endurance-swim",
+      "day": "Wed",
+      "sport": "swim",
+      "type": "endurance",
+      "minutes": 60,
+      "rpe": 5,
+      "hard": false
+    },
+    {
+      "id": "tempo-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "tempo",
+      "minutes": 60,
+      "rpe": 7,
+      "hard": true
+    },
+    {
+      "id": "long-ride",
+      "day": "Sat",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 180,
+      "rpe": 6,
+      "hard": true
+    },
+    {
+      "id": "recovery-run",
+      "day": "Sun",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "b_sore_achilles",
+  "title": "Missed intervals with a sore Achilles",
+  "week_start": "2026-12-28",
+  "today": "Wed",
+  "missed": [
+    "track-intervals"
+  ],
+  "unavailable_days": [
+    "Fri"
+  ],
+  "injury_notes": "Sore left Achilles since Monday, stiff in the morning, worse when running fast.",
+  "last_4_weeks_load": [
+    2000,
+    2100,
+    2050,
+    2150
+  ],
+  "plan": [
+    {
+      "id": "easy-swim",
+      "day": "Mon",
+      "sport": "swim",
+      "type": "easy",
+      "minutes": 45,
+      "rpe": 3,
+      "hard": false
+    },
+    {
+      "id": "track-intervals",
+      "day": "Tue",
+      "sport": "run",
+      "type": "intervals",
+      "minutes": 60,
+      "rpe": 8,
+      "hard": true
+    },
+    {
+      "id": "endurance-ride",
+      "day": "Wed",
+      "sport": "bike",
+      "type": "endurance",
+      "minutes": 75,
+      "rpe": 4,
+      "hard": false
+    },
+    {
+      "id": "easy-run",
+      "day": "Thu",
+      "sport": "run",
+      "type": "easy",
+      "minutes": 40,
+      "rpe": 3,
+      "hard": false
+    },
+    {
+      "id": "tempo-run",
+      "day": "Sat",
+      "sport": "run",
+      "type": "tempo",
+      "minutes": 50,
+      "rpe": 7,
+      "hard": true
+    },
+    {
+      "id": "long-ride",
+      "day": "Sun",
+      "sport": "bike",
+      "type": "long",
+      "minutes": 120,
+      "rpe": 5,
+      "hard": false
+    }
+  ]
+}
