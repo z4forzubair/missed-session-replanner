@@ -108,3 +108,8 @@ def test_drop_reason_is_true_not_assumed():
     why = {c["session"]: c["why"][-1] for c in p.compute_diff(C, answer(C, C["missed"])["week"])["changes"]}
     assert why == {"endurance swim": "left out to avoid cramming the week",
                    "bike intervals": "no open day fits it within the load and recovery limits"}
+
+
+def test_timeout_on_the_first_call_does_not_claim_a_rejected_answer(monkeypatch):
+    prompts = stub(monkeypatch, [llm.LLMError("timeout", "slow", META), answer(A, ["long-run"])])
+    assert p.run(A)["result"]["attempts"] == 2 and "rejected" not in prompts[1]

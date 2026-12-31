@@ -45,6 +45,8 @@ Failures 1 to 3 passed every automated check. They were found by reading the out
 - **Traces:** `runs/c_two_missed_high_load-20261231-155855-cd48.json` ("let's look at the next week together"), `runs/a_missed_long_run-20261231-155855-c2c5.json` (84 words, the limit is 80)
 - **Change:** none. The violations went back to the coach and attempt 2 passed in both runs.
 
+One more live run, started from the app after round 3, had the same length problem: `runs/c_two_missed_high_load-20261231-160022-bab2.json` (83 words, fixed on the retry).
+
 ## Still open
 
 - `runs/a_missed_long_run-20261231-155855-a850.json` says "Thanks for telling me how Thursday went". That is made up. It has no wrong number or day, so the check cannot see it.

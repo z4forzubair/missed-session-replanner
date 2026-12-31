@@ -30,11 +30,11 @@ def week_rows(sc, week, notes):
         blocked = day in sc["unavailable_days"]
         sessions = [s for s in week if s["day"] == day]
         if not sessions:
-            rows.append({"Day": day + tag, "Session": "Unavailable" if blocked else "Rest", "Min": "", "RPE": "", "Load": "", "Note": ""})
+            rows.append({"Day": day + tag, "Session": "Unavailable" if blocked else "Rest", "Note": "", "Min": "", "Load": ""})
         for s in sessions:
             name = p.label(s).capitalize() + (" (hard)" if s["hard"] else "")
-            rows.append({"Day": day + tag, "Session": name, "Min": str(s["minutes"]), "RPE": str(s["rpe"]),
-                         "Load": str(s["minutes"] * s["rpe"]), "Note": notes.get(s["id"], "")})
+            rows.append({"Day": day + tag, "Session": name, "Note": notes.get(s["id"], ""),
+                         "Min": str(s["minutes"]), "Load": str(s["minutes"] * s["rpe"])})
     return rows
 
 

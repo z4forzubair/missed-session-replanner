@@ -204,14 +204,12 @@ def ask(trace, step, attempt, system, prompt, **kw):
 def replan(trace, sc):
     previous, violations = None, None
     for attempt in range(1, MAX_ATTEMPTS + 1):
-        out, problems = ask(trace, "replanner", attempt, REPLANNER_SYSTEM, build_prompt(sc, previous, violations), schema=gate.Replan)
+        out, _ = ask(trace, "replanner", attempt, REPLANNER_SYSTEM, build_prompt(sc, previous, violations), schema=gate.Replan)
         if out is None:
-            violations = violations or problems
-            continue
-        violations = run_gate(trace, sc, out["week"], out["moves"], attempt, "replanner")
+            continue  # nothing to repair: ask again with the last real violations, if there are any
+        previous, violations = out, run_gate(trace, sc, out["week"], out["moves"], attempt, "replanner")
         if not violations:
             return out["week"], out["moves"], "replanner", attempt
-        previous = out
     week = [s for s in sc["plan"] if s["id"] not in sc["missed"]]
     moves = [{"session_id": s["id"], "action": "drop" if s["id"] in sc["missed"] else "keep", "reason": "Safe fallback"} for s in sc["plan"]]
     ok = not run_gate(trace, sc, week, moves, MAX_ATTEMPTS + 1, "fallback")
