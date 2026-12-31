@@ -109,12 +109,12 @@ before, after = st.columns(2)
 limit = gate.load_limits(sc)["limit"]
 with before:
     st.subheader("Before")
-    st.dataframe(week_rows(sc, sc["plan"], before_notes(sc, result)), hide_index=True, width="stretch")
+    st.table(week_rows(sc, sc["plan"], before_notes(sc, result)), hide_index=True)
     st.caption(f"Planned load {gate.load(sc['plan'])}")
 with after:
     st.subheader("After")
     if "week" in result:
-        st.dataframe(week_rows(sc, result["week"], after_notes(sc, result)), hide_index=True, width="stretch")
+        st.table(week_rows(sc, result["week"], after_notes(sc, result)), hide_index=True)
         st.caption(f"New load {gate.load(result['week'])}, limit {limit:g}")
     else:
         st.write("Nothing published.")
